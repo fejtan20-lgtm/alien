@@ -21,6 +21,7 @@ public class Registry {
     public static final Item BALLOON = new ItemBalloon();
     public static final Item CAPSULE = new ItemCapsule();
     public static final Item CRYSTAL = new ItemBase("crystal");
+    public static final Item SHOES = new ItemShoes();
     public static final Item PLASMA_BALL = new ItemBase("plasma_ball");
     public static final Block HULL = new BlockShip("hull");
     public static final Block LAB_TABLE = new BlockShip("lab_table");
@@ -39,7 +40,7 @@ public class Registry {
     }
 
     private static Item[] items() {
-        return new Item[]{BLASTER, BALLOON, CAPSULE, CRYSTAL, PLASMA_BALL};
+        return new Item[]{BLASTER, BALLOON, CAPSULE, CRYSTAL, PLASMA_BALL, SHOES};
     }
 
     private static Block[] blocks() {

@@ -1,15 +1,11 @@
 package ru.greyalien;
 
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityList;
-import net.minecraft.entity.EntityLiving;
+import net.minecraft.block.Block;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
-import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
@@ -26,7 +22,7 @@ public class Ship {
         return saved;
     }
 
-    private static final int SLOTS = 8;
+    private static final int SLOTS = 32;
 
     private static NBTTagList specimens(EntityPlayer player) {
         NBTTagCompound tag = data(player);
@@ -49,52 +45,30 @@ public class Ship {
         return true;
     }
 
-    private static BlockPos flask(BlockPos c, int slot) {
-        return c.add(slot < 4 ? -3 : 3, 1, (slot % 4) * 2 - 3);
+    public static NBTTagCompound take(EntityPlayer player) {
+        NBTTagList list = specimens(player);
+        if (list.tagCount() == 0) {
+            return null;
+        }
+        NBTTagCompound mob = list.getCompoundTagAt(0).copy();
+        list.removeTag(0);
+        return mob;
     }
 
-    private static void fillFlasks(World world, BlockPos c, EntityPlayer player) {
+    private static void clearOld(World world, BlockPos c) {
         AxisAlignedBB room = new AxisAlignedBB(c.add(-5, 0, -5), c.add(6, 7, 6));
         for (EntityLivingBase old : world.getEntitiesWithinAABB(EntityLivingBase.class, room)) {
             if (old.getTags().contains("gaFlask")) {
                 old.setDead();
             }
         }
-        NBTTagList list = specimens(player);
-        for (int i = 0; i < list.tagCount() && i < SLOTS; i++) {
-            Entity mob = EntityList.createEntityFromNBT(list.getCompoundTagAt(i).copy(), world);
-            if (mob instanceof EntityLiving) {
-                BlockPos p = flask(c, i);
-                mob.setPosition(p.getX() + 0.5, p.getY(), p.getZ() + 0.5);
-                mob.addTag("gaFlask");
-                mob.setEntityInvulnerable(true);
-                ((EntityLiving) mob).setNoAI(true);
-                ((EntityLiving) mob).enablePersistence();
-                world.spawnEntity(mob);
+        for (BlockPos p : BlockPos.getAllInBox(c.add(-4, 1, -4), c.add(4, 5, 4))) {
+            Block block = world.getBlockState(p).getBlock();
+            if (block == Registry.FLASK || block == Registry.OP_TABLE || block == Registry.OP_BUTTON
+                    || block == Registry.SHOP || block == Registry.LAB_TABLE) {
+                world.setBlockToAir(p);
             }
         }
-    }
-
-    public static void takeFromFlask(World world, BlockPos clicked, EntityPlayer player, ItemStack capsule) {
-        BlockPos c = center(player);
-        NBTTagList list = specimens(player);
-        int best = -1;
-        double dist = 4.0;
-        for (int i = 0; i < list.tagCount() && i < SLOTS; i++) {
-            double d = flask(c, i).distanceSq(clicked);
-            if (d < dist) {
-                dist = d;
-                best = i;
-            }
-        }
-        if (best < 0) {
-            return;
-        }
-        NBTTagCompound tag = new NBTTagCompound();
-        tag.setTag("Mob", list.getCompoundTagAt(best).copy());
-        capsule.setTagCompound(tag);
-        list.removeTag(best);
-        fillFlasks(world, c, player);
     }
 
     public static void enter(EntityPlayerMP player) {
@@ -106,7 +80,6 @@ public class Ship {
         BlockPos c = center(player);
         player.changeDimension(GreyAlien.DIM, (world, entity, yaw) -> {
             build(world, c);
-            fillFlasks(world, c, player);
             entity.moveToBlockPosAndAngles(c.add(0, 1, 2), 180, 0);
         });
     }
@@ -135,18 +108,11 @@ public class Ship {
                 }
             }
         }
-        for (int i = 0; i < SLOTS; i++) {
-            BlockPos p = flask(c, i);
-            for (EnumFacing side : EnumFacing.HORIZONTALS) {
-                world.setBlockState(p.offset(side), Registry.FLASK.getDefaultState(), 2);
-                world.setBlockState(p.offset(side).up(), Registry.FLASK.getDefaultState(), 2);
-            }
-            world.setBlockState(p.up(2), Registry.FLASK.getDefaultState(), 2);
-        }
-        world.setBlockState(c.add(0, 1, -4), Registry.OP_TABLE.getDefaultState(), 2);
-        world.setBlockState(c.add(1, 1, -4), Registry.OP_BUTTON.getDefaultState(), 2);
-        world.setBlockState(c.add(-1, 1, 4), Registry.SHOP.getDefaultState(), 2);
-        world.setBlockState(c.add(0, 1, -2), Registry.LAB_TABLE.getDefaultState(), 2);
+        clearOld(world, c);
+        world.setBlockState(c.add(0, 1, -2), Registry.OP_TABLE.getDefaultState(), 2);
+        world.setBlockState(c.add(1, 1, -2), Registry.OP_BUTTON.getDefaultState(), 2);
+        world.setBlockState(c.add(-3, 1, 0), Registry.SHOP.getDefaultState(), 2);
+        world.setBlockState(c.add(3, 1, 0), Registry.LAB_TABLE.getDefaultState(), 2);
         world.setBlockState(c.add(0, 1, 4), Registry.EXIT_PANEL.getDefaultState(), 2);
     }
 }

@@ -42,7 +42,8 @@ public class BlockOpTable extends BlockShip {
     public boolean onBlockActivated(World world, BlockPos pos, IBlockState state, EntityPlayer player,
                                     EnumHand hand, EnumFacing facing, float hitX, float hitY, float hitZ) {
         ItemStack stack = player.getHeldItem(hand);
-        if (stack.getItem() != Registry.CAPSULE || !stack.hasTagCompound()) {
+        boolean capsule = stack.getItem() == Registry.CAPSULE && stack.hasTagCompound();
+        if (hand != EnumHand.MAIN_HAND && !capsule) {
             return false;
         }
         if (world.isRemote) {
@@ -52,7 +53,11 @@ public class BlockOpTable extends BlockShip {
             player.sendStatusMessage(new TextComponentTranslation("greyalien.busy"), true);
             return true;
         }
-        NBTTagCompound nbt = stack.getTagCompound().getCompoundTag("Mob").copy();
+        NBTTagCompound nbt = capsule ? stack.getTagCompound().getCompoundTag("Mob").copy() : Ship.take(player);
+        if (nbt == null) {
+            player.sendStatusMessage(new TextComponentTranslation("greyalien.no_sample"), true);
+            return true;
+        }
         nbt.removeTag("UUIDMost");
         nbt.removeTag("UUIDLeast");
         Entity mob = EntityList.createEntityFromNBT(nbt, world);
@@ -64,7 +69,9 @@ public class BlockOpTable extends BlockShip {
             living.setEntityInvulnerable(true);
             living.enablePersistence();
             world.spawnEntity(living);
-            stack.setTagCompound(null);
+            if (capsule) {
+                stack.setTagCompound(null);
+            }
         }
         return true;
     }

@@ -24,6 +24,11 @@ public class Events {
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
         NBTTagCompound root = e.player.getEntityData();
         NBTTagCompound saved = root.getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG);
+        if (!saved.getBoolean("gaShoes")) {
+            saved.setBoolean("gaShoes", true);
+            root.setTag(EntityPlayer.PERSISTED_NBT_TAG, saved);
+            ItemHandlerHelper.giveItemToPlayer(e.player, new ItemStack(Registry.SHOES));
+        }
         if (!saved.getBoolean("gaKit")) {
             saved.setBoolean("gaKit", true);
             root.setTag(EntityPlayer.PERSISTED_NBT_TAG, saved);

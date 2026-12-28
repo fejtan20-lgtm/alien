@@ -10,7 +10,7 @@ public class Shop {
     public static NonNullList<ItemStack> stock() {
         NonNullList<ItemStack> list = NonNullList.create();
         for (Item item : ForgeRegistries.ITEMS) {
-            if (item.getCreativeTab() != null && item != Registry.CRYSTAL) {
+            if (item.getCreativeTab() != null && item != Registry.CRYSTAL && item != Registry.SHOES) {
                 item.getSubItems(CreativeTabs.SEARCH, list);
             }
         }

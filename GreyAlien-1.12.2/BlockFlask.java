@@ -13,6 +13,7 @@ public class BlockFlask extends BlockShip {
     public BlockFlask() {
         super("flask");
         setLightOpacity(0);
+        setCreativeTab(null);
     }
 
     @Override
@@ -33,16 +34,4 @@ public class BlockFlask extends BlockShip {
         return BlockRenderLayer.CUTOUT;
     }
 
-    @Override
-    public boolean onBlockActivated(World world, BlockPos pos, IBlockState state, EntityPlayer player,
-                                    EnumHand hand, EnumFacing facing, float hitX, float hitY, float hitZ) {
-        ItemStack stack = player.getHeldItem(hand);
-        if (stack.getItem() != Registry.CAPSULE || stack.hasTagCompound()) {
-            return false;
-        }
-        if (!world.isRemote && player.dimension == GreyAlien.DIM) {
-            Ship.takeFromFlask(world, pos, player, stack);
-        }
-        return true;
-    }
 }
