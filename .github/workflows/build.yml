@@ -3,9 +3,6 @@ on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: GreyAlien-1.12.2
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -13,10 +10,11 @@ jobs:
           distribution: temurin
           java-version: '8'
       - run: |
-          sed -i 's/setUnlocalizedName/setTranslationKey/g; s/getTabIconItem/createIcon/g' src/main/java/ru/greyalien/*.java
+          unzip -q mod.zip -d work
+          cd work
           chmod +x gradlew
           ./gradlew build
       - uses: actions/upload-artifact@v4
         with:
           name: GreyAlien-jar
-          path: GreyAlien-1.12.2/build/libs/*.jar
+          path: work/build/libs/*.jar
