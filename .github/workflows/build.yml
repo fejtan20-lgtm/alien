@@ -12,7 +12,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '8'
-      - run: chmod +x gradlew && ./gradlew build
+      - run: |
+          sed -i 's/setUnlocalizedName/setTranslationKey/g; s/getTabIconItem/createIcon/g' src/main/java/ru/greyalien/*.java
+          chmod +x gradlew
+          ./gradlew build
       - uses: actions/upload-artifact@v4
         with:
           name: GreyAlien-jar
