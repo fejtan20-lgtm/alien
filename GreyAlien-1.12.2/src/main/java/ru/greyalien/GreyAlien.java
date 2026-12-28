@@ -26,7 +26,7 @@ public class GreyAlien {
 
     public static final CreativeTabs TAB = new CreativeTabs(ID) {
         @Override
-        public ItemStack getTabIconItem() {
+        public ItemStack createIcon() {
             return new ItemStack(Registry.BLASTER);
         }
     };

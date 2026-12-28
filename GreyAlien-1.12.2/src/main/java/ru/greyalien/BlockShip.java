@@ -14,7 +14,7 @@ public class BlockShip extends Block {
     public BlockShip(String name) {
         super(Material.IRON);
         setRegistryName(GreyAlien.ID, name);
-        setUnlocalizedName(GreyAlien.ID + "." + name);
+        setTranslationKey(GreyAlien.ID + "." + name);
         setCreativeTab(GreyAlien.TAB);
         setBlockUnbreakable();
         setResistance(6000000.0F);

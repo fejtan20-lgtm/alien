@@ -5,6 +5,7 @@ import net.minecraft.init.MobEffects;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.potion.PotionEffect;
+import net.minecraftforge.event.entity.living.LivingFallEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.PlayerEvent;
@@ -23,6 +24,15 @@ public class Events {
             ItemHandlerHelper.giveItemToPlayer(e.player, new ItemStack(Registry.BLASTER));
             ItemHandlerHelper.giveItemToPlayer(e.player, new ItemStack(Registry.BALLOON, 5));
             ItemHandlerHelper.giveItemToPlayer(e.player, new ItemStack(Registry.CAPSULE));
+        }
+    }
+
+    @SubscribeEvent
+    public static void onFall(LivingFallEvent e) {
+        NBTTagCompound tag = e.getEntityLiving().getEntityData();
+        if (tag.getBoolean("gaNoFall")) {
+            tag.setBoolean("gaNoFall", false);
+            e.setCanceled(true);
         }
     }
 

@@ -5,6 +5,7 @@ import net.minecraft.client.renderer.block.model.ModelResourceLocation;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.SoundEvent;
 import net.minecraftforge.client.event.ModelRegistryEvent;
 import net.minecraftforge.client.model.ModelLoader;
 import net.minecraftforge.event.RegistryEvent;
@@ -24,13 +25,22 @@ public class Registry {
     public static final Block HULL = new BlockShip("hull");
     public static final Block LAB_TABLE = new BlockShip("lab_table");
     public static final Block EXIT_PANEL = new BlockShip("exit_panel");
+    public static final Block FLASK = new BlockFlask();
+
+    public static final SoundEvent INHALE =
+            new SoundEvent(new ResourceLocation(GreyAlien.ID, "inhale")).setRegistryName(GreyAlien.ID, "inhale");
+
+    @SubscribeEvent
+    public static void registerSounds(RegistryEvent.Register<SoundEvent> e) {
+        e.getRegistry().register(INHALE);
+    }
 
     private static Item[] items() {
         return new Item[]{BLASTER, BALLOON, CAPSULE, CRYSTAL, PLASMA_BALL};
     }
 
     private static Block[] blocks() {
-        return new Block[]{HULL, LAB_TABLE, EXIT_PANEL};
+        return new Block[]{HULL, LAB_TABLE, EXIT_PANEL, FLASK};
     }
 
     @SubscribeEvent

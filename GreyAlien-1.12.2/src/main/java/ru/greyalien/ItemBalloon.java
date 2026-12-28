@@ -9,6 +9,7 @@ import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.ActionResult;
 import net.minecraft.util.EnumActionResult;
 import net.minecraft.util.EnumHand;
+import net.minecraft.util.SoundCategory;
 import net.minecraft.world.World;
 
 public class ItemBalloon extends ItemBase {
@@ -30,6 +31,10 @@ public class ItemBalloon extends ItemBase {
     @Override
     public ActionResult<ItemStack> onItemRightClick(World world, EntityPlayer player, EnumHand hand) {
         player.setActiveHand(hand);
+        if (!world.isRemote) {
+            world.playSound(null, player.posX, player.posY, player.posZ, Registry.INHALE,
+                    SoundCategory.PLAYERS, 1.0F, 1.0F);
+        }
         return new ActionResult<>(EnumActionResult.SUCCESS, player.getHeldItem(hand));
     }
 
@@ -37,7 +42,10 @@ public class ItemBalloon extends ItemBase {
     public ItemStack onItemUseFinish(ItemStack stack, World world, EntityLivingBase user) {
         if (!world.isRemote) {
             user.addPotionEffect(new PotionEffect(MobEffects.REGENERATION, 600, 1));
-            user.addPotionEffect(new PotionEffect(MobEffects.SATURATION, 10, 2));
+            user.addPotionEffect(new PotionEffect(MobEffects.SATURATION, 6000, 0));
+            if (user instanceof EntityPlayer) {
+                ((EntityPlayer) user).getFoodStats().addStats(20, 1.0F);
+            }
         }
         if (!(user instanceof EntityPlayer) || !((EntityPlayer) user).capabilities.isCreativeMode) {
             stack.shrink(1);
