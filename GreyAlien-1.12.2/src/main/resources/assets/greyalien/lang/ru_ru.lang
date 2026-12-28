@@ -1,0 +1,15 @@
+item.greyalien.blaster.name=Плазменный бластер
+item.greyalien.balloon.name=Шарик с воздухом родной планеты
+item.greyalien.capsule.name=Капсула для образцов
+item.greyalien.crystal.name=Инопланетный кристалл
+item.greyalien.plasma_ball.name=Плазменный шар
+tile.greyalien.hull.name=Обшивка корабля
+tile.greyalien.lab_table.name=Лабораторный стол
+tile.greyalien.exit_panel.name=Панель выхода
+entity.greyalien.ufo.name=НЛО
+itemGroup.greyalien=Серый пришелец
+key.greyalien.summon=Призвать НЛО
+key.categories.greyalien=Серый пришелец
+greyalien.inside=Ты уже на борту
+greyalien.need_sample=Возьми в руку капсулу с образцом
+greyalien.success=Эксперимент завершён!

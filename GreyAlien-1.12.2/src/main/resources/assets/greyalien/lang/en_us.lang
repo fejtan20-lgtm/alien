@@ -1,0 +1,15 @@
+item.greyalien.blaster.name=Plasma Blaster
+item.greyalien.balloon.name=Homeworld Air Balloon
+item.greyalien.capsule.name=Specimen Capsule
+item.greyalien.crystal.name=Alien Crystal
+item.greyalien.plasma_ball.name=Plasma Ball
+tile.greyalien.hull.name=Ship Hull
+tile.greyalien.lab_table.name=Lab Table
+tile.greyalien.exit_panel.name=Exit Panel
+entity.greyalien.ufo.name=UFO
+itemGroup.greyalien=Grey Alien
+key.greyalien.summon=Summon UFO
+key.categories.greyalien=Grey Alien
+greyalien.inside=You are already aboard
+greyalien.need_sample=Hold a capsule with a specimen
+greyalien.success=Experiment complete!
