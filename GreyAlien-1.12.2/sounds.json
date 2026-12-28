@@ -1,0 +1,8 @@
+{
+  "inhale": {
+    "category": "player",
+    "sounds": [
+      "greyalien:inhale"
+    ]
+  }
+}
